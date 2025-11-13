@@ -1,0 +1,65 @@
+Experiment 1: IP Routing Results
+========================================
+
+Routing tables:
+h1 routes:
+10.0.0.0/24 dev h1-eth0 proto kernel scope link src 10.0.0.1 
+10.0.1.0/24 via 10.0.0.3 dev h1-eth0 
+10.0.2.0/24 via 10.0.0.3 dev h1-eth0 
+
+h2 routes:
+10.0.0.0/24 dev h2-eth0 proto kernel scope link src 10.0.0.2 
+10.0.1.0/24 via 10.0.0.4 dev h2-eth0 
+10.0.2.0/24 via 10.0.0.4 dev h2-eth0 
+
+h3 routes:
+10.0.0.0/24 via 10.0.2.1 dev h3-eth0 
+10.0.1.0/24 via 10.0.2.1 dev h3-eth0 
+10.0.2.0/24 dev h3-eth0 proto kernel scope link src 10.0.2.2 
+
+r1 routes:
+10.0.0.0/24 dev r1-eth0 proto kernel scope link src 10.0.0.3 
+10.0.0.0/24 dev r1-eth1 proto kernel scope link src 10.0.0.4 
+10.0.0.1 dev r1-eth0 scope link 
+10.0.0.2 dev r1-eth1 scope link 
+10.0.1.0/24 dev r1-eth2 proto kernel scope link src 10.0.1.1 
+10.0.2.0/24 via 10.0.1.2 dev r1-eth2 
+
+r2 routes:
+10.0.0.0/24 via 10.0.1.1 dev r2-eth0 
+10.0.1.0/24 dev r2-eth0 proto kernel scope link src 10.0.1.2 
+10.0.2.0/24 dev r2-eth1 proto kernel scope link src 10.0.2.1 
+
+
+h1 ping h3 (10.0.2.2):
+PING 10.0.2.2 (10.0.2.2) 56(84) bytes of data.
+64 bytes from 10.0.2.2: icmp_seq=1 ttl=62 time=0.447 ms
+
+--- 10.0.2.2 ping statistics ---
+1 packets transmitted, 1 received, 0% packet loss, time 0ms
+rtt min/avg/max/mdev = 0.447/0.447/0.447/0.000 ms
+
+h2 ping h3 (10.0.2.2):
+PING 10.0.2.2 (10.0.2.2) 56(84) bytes of data.
+64 bytes from 10.0.2.2: icmp_seq=1 ttl=62 time=0.044 ms
+
+--- 10.0.2.2 ping statistics ---
+1 packets transmitted, 1 received, 0% packet loss, time 0ms
+rtt min/avg/max/mdev = 0.044/0.044/0.044/0.000 ms
+
+h3 ping h1 (10.0.0.1):
+PING 10.0.0.1 (10.0.0.1) 56(84) bytes of data.
+64 bytes from 10.0.0.1: icmp_seq=1 ttl=62 time=0.033 ms
+
+--- 10.0.0.1 ping statistics ---
+1 packets transmitted, 1 received, 0% packet loss, time 0ms
+rtt min/avg/max/mdev = 0.033/0.033/0.033/0.000 ms
+
+h3 ping h2 (10.0.0.2):
+PING 10.0.0.2 (10.0.0.2) 56(84) bytes of data.
+64 bytes from 10.0.0.2: icmp_seq=1 ttl=62 time=0.033 ms
+
+--- 10.0.0.2 ping statistics ---
+1 packets transmitted, 1 received, 0% packet loss, time 0ms
+rtt min/avg/max/mdev = 0.033/0.033/0.033/0.000 ms
+
